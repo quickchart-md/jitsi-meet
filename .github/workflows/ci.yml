@@ -72,6 +72,9 @@ jobs:
     - run: npx react-native bundle --entry-file react/index.native.js --platform android --bundle-output /tmp/android.bundle --reset-cache
   ios-rn-bundle-build:
     name: Build mobile bundle (iOS)
+    # This fork ships the web client only. The iOS jobs fail on its runners while setting
+    # up CocoaPods, so they run in the upstream repository alone.
+    if: github.repository == 'jitsi/jitsi-meet'
     runs-on: macos-15
     steps:
     - uses: actions/checkout@v6
@@ -135,6 +138,9 @@ jobs:
         git clean -dfx
   ios-sdk-build:
     name: Build mobile SDK (iOS)
+    # This fork ships the web client only. The iOS jobs fail on its runners while setting
+    # up CocoaPods, so they run in the upstream repository alone.
+    if: github.repository == 'jitsi/jitsi-meet'
     runs-on: macos-15
     steps:
     - uses: actions/checkout@v6
