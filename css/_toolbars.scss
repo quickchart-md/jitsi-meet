@@ -174,6 +174,36 @@ div.hangup-menu-button {
 }
 
 /**
+ * CUSTOMIZATION: in a small frame the toolbar is a bar on the bottom edge.
+ *
+ * QuickChart shows a visit in a 480 x 360 corner window. Upstream docks the toolbar
+ * only for mobile browsers (the block below), so in that window it floated 16px above
+ * the bottom edge, over the picture. The same goes for a phone held sideways.
+ *
+ * The selectors carry `.new-toolbox` to outrank the base look, which is set at run time
+ * from react/features/base/ui/constants.web.ts. `.new-toolbox.shift-up` still outranks
+ * these, and this block sits above the mobile one so phones keep their own spacing.
+ */
+@media (max-width: 520px), (max-height: 400px) {
+    .new-toolbox .toolbox-content {
+        margin-bottom: 0;
+    }
+
+    .new-toolbox .toolbox-content-wrapper {
+        border-radius: 0;
+        width: 100%;
+    }
+
+    .new-toolbox .toolbox-content-items {
+        @include ltr;
+        border-radius: 0;
+        justify-content: space-evenly;
+        padding: 6px 0;
+        width: 100%;
+    }
+}
+
+/**
  * On small mobile devices make the toolbar full width and pad the invite prompt.
  */
 .toolbox-content-mobile {
